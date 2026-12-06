@@ -1,6 +1,6 @@
 {
   "name": "iadonkey",
-  "version": "2.1.33",
+  "version": "2.1.34",
   "description": "IADonkey Launcher",
   "author": "Petr Coolhanek",
   "main": "dist-electron/main.js",

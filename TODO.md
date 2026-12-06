@@ -38,4 +38,4 @@ Aktuální seznam úkolů projektu rozdělený na otevřené k realizaci s podro
 
 ## ✅ Dokončené úkoly (čekající na kontrolu / revizi)
 
-*(Žádné dokončené úkoly nečekají na revizi)*
+- [x] **Spolehlivé otevírání složek a projektů ve VS Code (přenos fokusu do popředí, parametr `--new-window`, vyčištění proměnných Electronu a kontrola existence cesty)**

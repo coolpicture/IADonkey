@@ -1,6 +1,6 @@
 {
-  "version": "2.1.33",
-  "releaseNotes": "• GitHub – Spolehlivá synchronizace soukromých i veřejných repozitářů bez mizení výsledků na pozadí (vynucení IPv4, automatické opakování při výpadku spojení, zachování offline cache a ochrana OAuth tokenu při ukládání nastavení).",
-  "downloadUrl": "https://github.com/coolpicture/IADonkey/releases/download/v2.1.33/IADonkey-Setup-2.1.33.exe",
-  "zipUrl": "https://github.com/coolpicture/IADonkey/releases/download/v2.1.33/IADonkey-2.1.33.zip"
+  "version": "2.1.34",
+  "releaseNotes": "• VS Code – Spolehlivé otevírání projektů v novém okně s přenosem do popředí i při již běžícím VS Code na pozadí a kontrolou existence cílové složky na disku.",
+  "downloadUrl": "https://github.com/coolpicture/IADonkey/releases/download/v2.1.34/IADonkey-Setup-2.1.34.exe",
+  "zipUrl": "https://github.com/coolpicture/IADonkey/releases/download/v2.1.34/IADonkey-2.1.34.zip"
 }

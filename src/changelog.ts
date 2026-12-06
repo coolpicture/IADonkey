@@ -5,7 +5,7 @@ export interface VersionEntry {
   highlights: string[];
 }
 
-export const CURRENT_APP_VERSION = '2.1.33';
+export const CURRENT_APP_VERSION = '2.1.34';
 export const IS_DEV = import.meta.env.DEV;
 export const DISPLAY_APP_VERSION = IS_DEV ? `${CURRENT_APP_VERSION} dev` : CURRENT_APP_VERSION;
 
@@ -13,6 +13,14 @@ export const DISPLAY_APP_VERSION = IS_DEV ? `${CURRENT_APP_VERSION} dev` : CURRE
  * Uživatelsky přívětivá historie verzí (ne technický žargon, ale přehled reálných funkcí pro uživatele).
  */
 export const CHANGELOG_HISTORY: VersionEntry[] = [
+  {
+    version: '2.1.34',
+    date: '6. 12. 2026',
+    title: 'Spolehlivé otevírání projektů a složek ve VS Code s přenosem do popředí',
+    highlights: [
+      'VS Code – Spolehlivé otevírání projektů v novém okně s přenosem do popředí: Otevírání složek a repozitářů ve VS Code nyní vždy spolehlivě otevře viditelné okno a přenese jej do popředí i v situaci, kdy již VS Code na pozadí běží s jiným projektem. Aplikace zároveň kontroluje existenci cílové složky na disku a upozorní v logu akcí, pokud složka neexistuje.',
+    ],
+  },
   {
     version: '2.1.33',
     date: '19. 11. 2026',

@@ -4,6 +4,10 @@ Všechny důležité změny v této aplikaci jsou dokumentovány v tomto souboru
 
 ---
 
+## [2.1.34] - 6. 12. 2026
+### Spolehlivé otevírání projektů a složek ve VS Code s přenosem do popředí
+- **VS Code – Spolehlivé otevírání projektů v novém okně s přenosem do popředí**: Otevírání složek a repozitářů ve VS Code nyní vždy spolehlivě otevře viditelné okno a přenese jej do popředí i v situaci, kdy již VS Code na pozadí běží s jiným projektem. Aplikace zároveň kontroluje existenci cílové složky na disku a upozorní v logu akcí, pokud složka neexistuje.
+
 ## [2.1.33] - 19. 11. 2026
 ### Spolehlivá synchronizace GitHub repozitářů bez mizení výsledků na pozadí
 - **GitHub – Oprava mizení soukromých repozitářů při synchronizaci na pozadí**: Při periodické synchronizaci již nedochází k přepsání načtených soukromých repozitářů pouze veřejnými repozitáři nebo prázdným seznamem v případě krátkodobého výpadku spojení k `api.github.com`. Komunikace nově upřednostňuje IPv4, automaticky opakuje dotaz při chybě sítě a při nedostupnosti serveru vždy zachová dříve načtené repozitáře z lokální cache.
