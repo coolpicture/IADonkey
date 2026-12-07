@@ -5,7 +5,7 @@ export interface VersionEntry {
   highlights: string[];
 }
 
-export const CURRENT_APP_VERSION = '2.1.34';
+export const CURRENT_APP_VERSION = '2.1.35';
 export const IS_DEV = import.meta.env.DEV;
 export const DISPLAY_APP_VERSION = IS_DEV ? `${CURRENT_APP_VERSION} dev` : CURRENT_APP_VERSION;
 
@@ -13,6 +13,14 @@ export const DISPLAY_APP_VERSION = IS_DEV ? `${CURRENT_APP_VERSION} dev` : CURRE
  * Uživatelsky přívětivá historie verzí (ne technický žargon, ale přehled reálných funkcí pro uživatele).
  */
 export const CHANGELOG_HISTORY: VersionEntry[] = [
+  {
+    version: '2.1.35',
+    date: '7. 12. 2026',
+    title: 'Automatická synchronizace autora a aktuální verze aplikace ve Správci aplikací Windows',
+    highlights: [
+      'Správce aplikací Windows – Automatická aktualizace autora (Petr Coolhanek) a čísla verze v registru: Při spuštění aplikace po tiché ZIP aktualizaci se nově v registru Windows (Nainstalované aplikace) i v lokálních metadatech instalace automaticky aktualizuje jméno autora na Petr Coolhanek a zobrazovaná verze na aktuálně nainstalovanou verzi aplikace, aniž by bylo nutné spouštět plný instalátor.',
+    ],
+  },
   {
     version: '2.1.34',
     date: '6. 12. 2026',

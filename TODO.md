@@ -39,3 +39,4 @@ Aktuální seznam úkolů projektu rozdělený na otevřené k realizaci s podro
 ## ✅ Dokončené úkoly (čekající na kontrolu / revizi)
 
 - [x] **Spolehlivé otevírání složek a projektů ve VS Code (přenos fokusu do popředí, parametr `--new-window`, vyčištění proměnných Electronu a kontrola existence cesty)**
+- [x] **Automatická synchronizace autora (`Petr Coolhanek`) a aktuální verze aplikace do registru Windows (Správce aplikací) i po tichých ZIP aktualizacích**

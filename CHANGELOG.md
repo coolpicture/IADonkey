@@ -4,6 +4,10 @@ Všechny důležité změny v této aplikaci jsou dokumentovány v tomto souboru
 
 ---
 
+## [2.1.35] - 7. 12. 2026
+### Automatická synchronizace autora a aktuální verze aplikace ve Správci aplikací Windows
+- **Správce aplikací Windows – Automatická aktualizace autora (`Petr Coolhanek`) a čísla verze v registru**: Při spuštění aplikace po tiché ZIP aktualizaci se nově v registru Windows (*Nainstalované aplikace*) i v lokálních metadatech instalace automaticky aktualizuje jméno autora na `Petr Coolhanek` a zobrazovaná verze na aktuálně nainstalovanou verzi aplikace, aniž by bylo nutné spouštět plný instalátor.
+
 ## [2.1.34] - 6. 12. 2026
 ### Spolehlivé otevírání projektů a složek ve VS Code s přenosem do popředí
 - **VS Code – Spolehlivé otevírání projektů v novém okně s přenosem do popředí**: Otevírání složek a repozitářů ve VS Code nyní vždy spolehlivě otevře viditelné okno a přenese jej do popředí i v situaci, kdy již VS Code na pozadí běží s jiným projektem. Aplikace zároveň kontroluje existenci cílové složky na disku a upozorní v logu akcí, pokud složka neexistuje.

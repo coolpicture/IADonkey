@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn, spawnSync } from 'node:child_process';
+import { execFile, spawn, spawnSync } from 'node:child_process';
 import { app, shell } from 'electron';
 import { createRequire } from 'node:module';
 
@@ -321,13 +321,13 @@ $shortcut.Save()
   }
 
   /**
-   * Registers the application in Windows HKCU registry for Add/Remove Programs
+   * Builds the PowerShell script that writes/updates the HKCU Uninstall registry entry.
    */
-  public static registerWindowsUninstall(targetDir: string, targetExe: string, version: string): void {
+  private static buildUninstallRegistryScript(targetDir: string, targetExe: string, version: string): string {
     const escapedExe = targetExe.replace(/'/g, "''");
     const escapedDir = targetDir.replace(/'/g, "''");
 
-    const psScript = `
+    return `
 $regPath = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\IADonkey'
 if (!(Test-Path $regPath)) {
   New-Item -Path $regPath -Force | Out-Null
@@ -342,6 +342,13 @@ Set-ItemProperty -Path $regPath -Name 'QuietUninstallString' -Value '"${escapedE
 Set-ItemProperty -Path $regPath -Name 'NoModify' -Value 1 -Type DWord
 Set-ItemProperty -Path $regPath -Name 'NoRepair' -Value 1 -Type DWord
 `.trim();
+  }
+
+  /**
+   * Registers the application in Windows HKCU registry for Add/Remove Programs
+   */
+  public static registerWindowsUninstall(targetDir: string, targetExe: string, version: string): void {
+    const psScript = InstallerService.buildUninstallRegistryScript(targetDir, targetExe, version);
 
     try {
       spawnSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', psScript], {
@@ -350,6 +357,79 @@ Set-ItemProperty -Path $regPath -Name 'NoRepair' -Value 1 -Type DWord
     } catch (err) {
       console.error('[Installer] Failed to register uninstall in Registry:', err);
     }
+  }
+
+  /**
+   * Non-blocking check run on installed app startup (including after in-app ZIP updates)
+   * to keep installed.json and Windows Add/Remove Programs (Publisher + DisplayVersion) up to date.
+   */
+  public static syncInstalledMetadata(): void {
+    if (process.platform !== 'win32' || !app.isPackaged) return;
+    if (process.argv.includes('--portable') || process.argv.includes('--uninstall')) return;
+    if (InstallerService.isInstallerMode()) return;
+
+    const targetExe = process.execPath;
+    const targetDir = path.dirname(targetExe);
+    const version = app.getVersion();
+    if (!version) return;
+
+    const markerFile = path.join(targetDir, 'installed.json');
+    const isDefaultInstallDir =
+      targetDir.toLowerCase() === InstallerService.getDefaultInstallPath().toLowerCase();
+    const hasMarker = fs.existsSync(markerFile);
+
+    if (!hasMarker && !isDefaultInstallDir) return;
+
+    // 1. Keep installed.json version in sync after ZIP updates
+    if (hasMarker) {
+      try {
+        const raw = fs.readFileSync(markerFile, 'utf8');
+        const parsed = JSON.parse(raw) || {};
+        if (parsed.version !== version || parsed.installPath !== targetDir) {
+          const updated = {
+            ...parsed,
+            version,
+            installedAt: parsed.installedAt || new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+            installPath: targetDir,
+          };
+          fs.writeFileSync(markerFile, JSON.stringify(updated, null, 2), 'utf8');
+        }
+      } catch (err) {
+        console.warn('[Installer] Failed to sync installed.json metadata:', err);
+      }
+    }
+
+    // 2. Fast async check via reg.exe (~5 ms); only spawn PowerShell if Publisher or DisplayVersion is outdated
+    const regKey = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\IADonkey';
+    execFile('reg.exe', ['query', regKey], { windowsHide: true }, (err, stdout) => {
+      const out = stdout || '';
+      const escapedVersion = version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const escapedDirRegex = targetDir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+      const hasPublisher = /^\s*Publisher\s+REG_SZ\s+Petr Coolhanek\s*$/m.test(out);
+      const hasVersion = new RegExp(`^\\s*DisplayVersion\\s+REG_SZ\\s+${escapedVersion}\\s*$`, 'm').test(out);
+      const hasLocation = new RegExp(`^\\s*InstallLocation\\s+REG_SZ\\s+${escapedDirRegex}\\s*$`, 'im').test(out);
+
+      if (!err && hasPublisher && hasVersion && hasLocation) {
+        return;
+      }
+
+      const psScript = InstallerService.buildUninstallRegistryScript(targetDir, targetExe, version);
+      try {
+        const child = spawn(
+          'powershell',
+          ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', psScript],
+          {
+            windowsHide: true,
+            stdio: 'ignore',
+          }
+        );
+        child.unref();
+      } catch (spawnErr) {
+        console.warn('[Installer] Failed to async-update Windows Uninstall registry:', spawnErr);
+      }
+    });
   }
 
   /**

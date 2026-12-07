@@ -1,6 +1,6 @@
 {
-  "version": "2.1.34",
-  "releaseNotes": "• VS Code – Spolehlivé otevírání projektů v novém okně s přenosem do popředí i při již běžícím VS Code na pozadí a kontrolou existence cílové složky na disku.",
-  "downloadUrl": "https://github.com/coolpicture/IADonkey/releases/download/v2.1.34/IADonkey-Setup-2.1.34.exe",
-  "zipUrl": "https://github.com/coolpicture/IADonkey/releases/download/v2.1.34/IADonkey-2.1.34.zip"
+  "version": "2.1.35",
+  "releaseNotes": "• Správce aplikací Windows – Automatická aktualizace autora (Petr Coolhanek) a zobrazované verze aplikace v registru Windows i po tichých ZIP aktualizacích bez nutnosti přeinstalace.",
+  "downloadUrl": "https://github.com/coolpicture/IADonkey/releases/download/v2.1.35/IADonkey-Setup-2.1.35.exe",
+  "zipUrl": "https://github.com/coolpicture/IADonkey/releases/download/v2.1.35/IADonkey-2.1.35.zip"
 }

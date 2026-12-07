@@ -9,7 +9,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("IADonkey Update Fix")]
 [assembly: AssemblyDescription("Opravny balicek pro presmerovani aktualizaci IADonkey na repozitar coolpicture/IADonkey")]
-[assembly: AssemblyCompany("MagicWare / IADonkey")]
+[assembly: AssemblyCompany("Petr Coolhanek")]
 [assembly: AssemblyProduct("IADonkey")]
 [assembly: AssemblyVersion("2.1.31.0")]
 [assembly: AssemblyFileVersion("2.1.31.0")]

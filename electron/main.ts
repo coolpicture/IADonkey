@@ -402,6 +402,7 @@ app.whenReady().then(async () => {
   feedbackNotificationService.start();
 
   const launchDeferredTasks = () => {
+    InstallerService.syncInstalledMetadata();
     startBackgroundTasks();
     faviconService
       .refreshFavicons((favicons) => {
